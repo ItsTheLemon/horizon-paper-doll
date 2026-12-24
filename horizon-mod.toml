@@ -1,0 +1,75 @@
+id = "paperdoll"
+name = "Paper Doll"
+version = "26.3.0-horizon.2"
+authors = ["Fuzss (original)", "ItsTheLemon (Horizon port)"]
+license = "MPL-2.0"
+# A native mod: Rust in src/, compiled by the launcher against the game build [native] pins.
+api = "0.2"
+side = "client"
+capabilities = ["registries"]
+namespaces = ["paperdoll_config"]
+ported_from = { id = "paperdoll", version = "26.3.x (0883044)", license = "MPL-2.0", url = "https://github.com/Fuzss/paperdoll" }
+description = "A small live model of your player on the HUD while you sprint, swim, crawl, crouch, fly or glide. Unofficial Horizon port of Paper Doll by Fuzss, https://github.com/Fuzss/paperdoll."
+credits = "Original mod: Paper Doll by Fuzss, https://modrinth.com/mod/paper-doll"
+homepage = "https://github.com/ItsTheLemon/horizon-paper-doll"
+
+[native]
+game = "26.4.1"
+horizon = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+# `Player` reads the mod API has no getter for (`yHeadRot`/`yHeadRotO`, `isVisuallyCrawling`,
+# `isVisuallySwimming`, `getSwimAmount(1.0F)`, `isAutoSpinAttack`): Horizon keeps them on the local
+# player's model (`Game::player_model`, kept in step by `tick_player_model` each tick). Read at the start
+# of `native_client_tick_post`, right before the `client_tick_post` hook (`ClientTickEvents.END`) runs.
+[[native.mixin]]
+id = "local_player"
+target = "horizon_client::game::native_hooks::client_tick_post::Game<'_>::native_client_tick_post"
+kind = "HEAD"
+helper = "src/mixins/local_player.rs"
+bindings = [{ name = "game", ty = "&Game<'_>", value = "&*self" }]
+
+# PaperDollRenderer.extractEntityInInventory: `guiGraphics.entity` with the render state's `bodyRot`,
+# `yRot` and `xRot`, the `overrideCameraAngle` (Rx 15 degrees) and SubmitNodeCollectionMixin's alpha.
+# Horizon's `DrawContext::entity` draws the bare model only, so the doll is drawn with every layer of the
+# player (armour, held items, head item, cape, elytra, parrots, fire), as the inventory's player is.
+[[native.module]]
+id = "paperdoll_entity"
+file = "crates/horizon-client/src/game/interface/perspective.rs"
+name = "paperdoll_entity"
+source = "src/game/entity.rs"
+
+[[native.mixin]]
+id = "extract_entity_in_inventory"
+target = "horizon_client::game::gui_entity::Game<'_>::draw_entity_with"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/extract_entity_in_inventory.rs"
+bindings = [
+    { name = "game", ty = "&Game<'_>", value = "self" },
+    { name = "batch", ty = "&mut HudBatch", value = "batch" },
+    { name = "entity", ty = "&GuiEntity", value = "entity" },
+    { name = "view", ty = "GuiEntityView", value = "view" },
+]
+
+# Mod Menu's config screen factory: the mod's page in Options > Mods is its own screen.
+[[native.mixin]]
+id = "open_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::native_settings_refresh"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/open_config_screen.rs"
+bindings = [
+    { name = "game", ty = "&mut Game<'_>", value = "&mut *self" },
+    { name = "i", ty = "usize", value = "i" },
+]
+
+# ... and closing it goes back to the Mods page.
+[[native.mixin]]
+id = "close_config_screen"
+target = "horizon_client::game::native_hooks::Game<'_>::close_mod_screen"
+kind = "HEAD"
+cancellable = true
+helper = "src/mixins/close_config_screen.rs"
+bindings = [{ name = "game", ty = "&mut Game<'_>", value = "&mut *self" }]
+

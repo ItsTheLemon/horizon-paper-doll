@@ -1,0 +1,15 @@
+[package]
+name = "mod-paperdoll"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# The pinned SDK's API crate (the launcher builds against its own copy of the same build).
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+# Puzzles Lib, vendored (see src/puzzleslib/Cargo.toml).
+puzzleslib = { package = "paperdoll_puzzleslib", path = "src/puzzleslib" }
+cloth = { package = "paperdoll_cloth", path = "src/cloth" }
+configscreen = { package = "paperdoll_configscreen", path = "src/configscreen" }
+
+[package.metadata.horizon]
+sdk = "ee172b7b26ebc080a62d0914363e5e3c4de68c84"
