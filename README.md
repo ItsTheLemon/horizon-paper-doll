@@ -8,7 +8,7 @@ A port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by **
 
 **This is a 1:1 port, not a lookalike.** It is translated from the original mod's own source code, not a new mod inspired by it. The goal is that you get the same mod people play on Fabric: the same features, the same screens and the same settings. Anything that still differs is listed under [Differences from the Fabric mod](#differences-from-the-fabric-mod).
 
-![Gliding over a forest by day](screenshots/day.jpg)
+![Your character appears in the corner when you sneak or run](screenshots/doll.gif)
 
 ## Download
 
@@ -49,14 +49,11 @@ Paper Doll puts a small live model of you in a corner of the screen. Start to sp
 
 Taken in game with this port, on Minecraft 26.4.1.
 
-![The same flight at sunrise](screenshots/glide.jpg)
-*The same flight at sunrise*
+![The doll in the corner while running](screenshots/running.jpg)
+*The doll in the corner while running*
 
-![Creative flight](screenshots/fly.jpg)
-*Creative flight*
-
-![Crouching](screenshots/crouch.jpg)
-*Crouching*
+![And while gliding](screenshots/glide.jpg)
+*And while gliding*
 
 ![The settings screen](screenshots/config.jpg)
 *The settings screen*
