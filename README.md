@@ -14,6 +14,7 @@ A port of the Fabric mod [Paper Doll](https://modrinth.com/mod/paper-doll) by **
 
 | Minecraft | Made for | Release | File |
 | --- | --- | --- | --- |
+| **26.4.1** | Horizon Nightly 2026-12-25 (`0342a42`) | [26.3.0-horizon.3](https://github.com/ItsTheLemon/horizon-paper-doll/releases/tag/v26.3.0-horizon.3) | [paperdoll-26.3.0-horizon.3.hmod](https://github.com/ItsTheLemon/horizon-paper-doll/releases/download/v26.3.0-horizon.3/paperdoll-26.3.0-horizon.3.hmod) |
 | **26.4.1** | Horizon Nightly 2026-12-24 (`ee172b7`) | [26.3.0-horizon.2](https://github.com/ItsTheLemon/horizon-paper-doll/releases/tag/v26.3.0-horizon.2) | [paperdoll-26.3.0-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-paper-doll/releases/download/v26.3.0-horizon.2/paperdoll-26.3.0-horizon.2.hmod) |
 | **26.3** | Horizon Nightly 2026-12-20 (`c666da0`) | [26.3.0-26.3-horizon.2](https://github.com/ItsTheLemon/horizon-paper-doll/releases/tag/v26.3.0-26.3-horizon.2) | [paperdoll-26.3.0-26.3-horizon.2.hmod](https://github.com/ItsTheLemon/horizon-paper-doll/releases/download/v26.3.0-26.3-horizon.2/paperdoll-26.3.0-26.3-horizon.2.hmod) |
 
